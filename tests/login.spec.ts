@@ -1,0 +1,39 @@
+import{test, expect} from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import users from '../data/users.json';
+
+test.describe('Login Tests', () => {
+
+    let loginPage: LoginPage;
+
+    test.beforeEach(async ({ page }) => {
+        loginPage = new LoginPage(page);
+        await loginPage.navigateToLoginPage();
+    });
+
+    test('TC 1 Valid Login Test', async () => {
+        await loginPage.login(users.admin.username, users.admin.password);
+        await loginPage.validateDashboardPage();
+        let title = await loginPage.page.locator('#ewPageCaption').textContent();
+        expect(title).toBe('Dashboard');
+        console.log('Title of the page is: ' + title);
+    });
+
+    test('TC 2 Invalid Login Test', async () => {
+        await loginPage.login(users.invalid.username, users.invalid.password);
+        await loginPage.validateErrorMessage();
+    });
+
+    test('TC 3 Registration page link test', async () => {
+        // write your code here 
+    });
+
+    test('TC 4 Forgot password page link test', async () => {
+        // write your code here 
+    });
+
+    test('TC 5 Reset button test', async () => {
+        // write your code here 
+    });
+
+}); // End of describe block
