@@ -2,6 +2,7 @@ import{test, expect} from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
 import users from '../data/users.json';
+import { generateRandomNumber, captureScreenshot } from '../utils/commonFunctions';
 
 test.describe('HomePage Test Scenarios', () => {
 
@@ -33,10 +34,15 @@ test.describe('HomePage Test Scenarios', () => {
     test('TC 4 clickLogoutLink', async () => {
         await homePage.clickLogoutLink();
         await expect(loginPage.page).toHaveURL(/login/);
+        await captureScreenshot(loginPage.page, "loginPage");
     });
 
     test('TC 5 navigateToSalesPage', async () => {
         // write your code here
+        let num = generateRandomNumber();
+        let user:string = "user_" + num;
+        console.log(`Generated random number is ${num}`);
+        console.log(`Generated user id is ${user}`);
     });
 
     test('TC 6 navigateToPurchasesPage', async () => {
