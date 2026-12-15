@@ -1,6 +1,7 @@
 import{test, expect} from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import users from '../data/users.json';
+import { captureScreenshot, generateRandomNumber } from '../utils/commonFunctions';
 
 test.describe('Login Tests', () => {
 
@@ -22,10 +23,15 @@ test.describe('Login Tests', () => {
     test('TC 2 Invalid Login Test', async () => {
         await loginPage.login(users.invalid.username, users.invalid.password);
         await loginPage.validateErrorMessage();
+        await captureScreenshot(loginPage.page, "invalidLogin");
     });
 
     test('TC 3 Registration page link test', async () => {
         // write your code here 
+        let num = generateRandomNumber();
+        console.log(`Generated random number is ${num}`);
+        let username:string = "customer_" + num;
+        console.log(`Generated user id as ${username}`);
     });
 
     test('TC 4 Forgot password page link test', async () => {
