@@ -1,7 +1,8 @@
 {
-    "admin":   { 
+    "admin": { 
         "username": "admin",       
-        "password": "master" },
+        "password": "master" },  
+ 
     "invalid": { 
         "username": "invalidUser", 
         "password": "invalidPass" }

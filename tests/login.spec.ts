@@ -13,7 +13,7 @@ test.describe('Login Tests', () => {
     });
 
     test.afterEach(async ({ page }, testInfo) => {
-    if (testInfo.status !== testInfo.expectedStatus) {
+       if (testInfo.status !== testInfo.expectedStatus) {
         const screenshotName = `FAILED_${testInfo.title}_${generateRandomNumber()}`;
         await captureScreenshot(page, screenshotName);
         console.log(`Screenshot captured: ${screenshotName}`);
@@ -21,13 +21,11 @@ test.describe('Login Tests', () => {
     });
 
     test('Dummy Test', async() => {
-
         let username = users.admin.username;
         let password = users.admin.password;
 
         console.log(`User name is ${username}`);
         console.log(`Password is ${password}`);
-
     });
 
     test('TC 1 Valid Login Test', async () => {
