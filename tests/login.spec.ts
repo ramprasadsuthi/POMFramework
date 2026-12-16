@@ -12,6 +12,24 @@ test.describe('Login Tests', () => {
         await loginPage.navigateToLoginPage();
     });
 
+    test.afterEach(async ({ page }, testInfo) => {
+    if (testInfo.status !== testInfo.expectedStatus) {
+        const screenshotName = `FAILED_${testInfo.title}_${generateRandomNumber()}`;
+        await captureScreenshot(page, screenshotName);
+        console.log(`Screenshot captured: ${screenshotName}`);
+    }
+    });
+
+    test('Dummy Test', async() => {
+
+        let username = users.admin.username;
+        let password = users.admin.password;
+
+        console.log(`User name is ${username}`);
+        console.log(`Password is ${password}`);
+
+    });
+
     test('TC 1 Valid Login Test', async () => {
         await loginPage.login(users.admin.username, users.admin.password);
         await loginPage.validateDashboardPage();
@@ -23,7 +41,6 @@ test.describe('Login Tests', () => {
     test('TC 2 Invalid Login Test', async () => {
         await loginPage.login(users.invalid.username, users.invalid.password);
         await loginPage.validateErrorMessage();
-        await captureScreenshot(loginPage.page, "invalidLogin");
     });
 
     test('TC 3 Registration page link test', async () => {
@@ -43,5 +60,5 @@ test.describe('Login Tests', () => {
         // write your code here 
         // This line is newly added..
     });
-
+      
 }); // End of describe block

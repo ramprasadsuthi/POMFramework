@@ -16,6 +16,14 @@ test.describe('HomePage Test Scenarios', () => {
         await loginPage.login(users.admin.username, users.admin.password);
     });
 
+    test.afterEach(async ({ page }, testInfo) => {
+    if (testInfo.status !== testInfo.expectedStatus) {
+        const screenshotName = `FAILED_${testInfo.title}_${generateRandomNumber()}`;
+        await captureScreenshot(page, screenshotName);
+        console.log(`Screenshot captured: ${screenshotName}`);
+    }
+    });
+
     test('TC 1 navigateToStockItemsPage', async () => {
         await homePage.navigateToStockItemsPage();
         await homePage.validatePage('Stock Items');
@@ -34,7 +42,6 @@ test.describe('HomePage Test Scenarios', () => {
     test('TC 4 clickLogoutLink', async () => {
         await homePage.clickLogoutLink();
         await expect(loginPage.page).toHaveURL(/login/);
-        await captureScreenshot(loginPage.page, "loginPage");
     });
 
     test('TC 5 navigateToSalesPage', async () => {
